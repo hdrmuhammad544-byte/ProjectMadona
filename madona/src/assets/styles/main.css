@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Brand Colors */
+  --color-primary: #b94b5a;
+  --color-primary-dark: #963745;
+  --color-primary-soft: #f3d9d8;
+
+  --color-cream: #fff8ed;
+  --color-cream-dark: #f3e8d7;
+
+  --color-dark: #292d2a;
+  --color-text: #49443f;
+  --color-muted: #81766c;
+
+  --color-gold: #e8bd68;
+  --color-white: #ffffff;
+
+  --color-border: #eadbc8;
+
+  /* Typography */
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Fredoka', sans-serif;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 35px rgba(65, 40, 25, 0.07);
+
+  /* Container */
+  --container-width: 1200px;
+}
