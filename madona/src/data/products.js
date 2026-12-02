@@ -1,39 +1,45 @@
+// Cara mengganti gambar dengan foto produk sendiri:
+// 1. Simpan gambar Anda ke folder: public/images/products/
+//    (contoh: public/images/products/butter-croissant.jpg)
+// 2. Ganti nilai `image` di bawah menjadi:
+//    image: '/images/products/butter-croissant.jpg'
+
 export const products = [
   {
     id: 1,
-    name: 'Butter Croissant',
+    name: 'Doughnuts Reguler',
     category: 'Pastri',
     description: 'Pastri berlapis renyah dengan aroma mentega yang lembut.',
-    price: 32000,
+    price: 35000,
     tag: 'Terlaris',
-    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85',
+    image: '/images/products/DonutsMadona1.jpeg',
   },
   {
     id: 2,
-    name: 'Cinnamon Roll',
+    name: 'Doughnuts Mini',
     category: 'Pastri',
     description: 'Gulungan kayu manis hangat dengan glaze manis.',
-    price: 35000,
+    price: 37000,
     tag: 'Favorit',
-    image: 'https://images.unsplash.com/photo-1549782213-2b6fe0cb7ec1?auto=format&fit=crop&w=900&q=85',
+    image: '/images/products/DonutsMadona2.jpeg',
   },
   {
     id: 3,
-    name: 'Chocolate Bread',
+    name: 'Hampers Idul fitri',
     category: 'Roti',
     description: 'Roti lembut dengan isian cokelat yang menggoda.',
     price: 45000,
     tag: 'Pilihan Baker',
-    image: 'https://images.unsplash.com/photo-1738824921940-02639f908ff0?auto=format&fit=crop&w=900&q=85',
+    image: '/images/products/HampersRamadhan3.jpeg',
   },
   {
     id: 4,
-    name: 'Strawberry Danish',
+    name: 'Chiffon Cheese Cake',
     category: 'Pastri',
     description: 'Pastri renyah dengan stroberi dan krim lembut.',
-    price: 38000,
+    price: 35000,
     tag: 'Fresh',
-    image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85',
+    image: '/images/products/ChiffonCheseCake4.jpeg',
   },
   {
     id: 5,

@@ -5,7 +5,7 @@
 
       <div v-reveal class="about-visual">
         <img
-          src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=1200&q=85"
+          src="/images/products/DonutsMadona.png"
           alt="Suasana hangat bakery"
           loading="lazy"
         />
@@ -22,13 +22,13 @@
         </span>
 
         <h2>
-          Dipanggang dengan Cinta,
-          <span>Dibagikan dengan Bahagia.</span>
+          Dibawa dengan bangga,
+          <span>Dinikmati oleh semua.</span>
         </h2>
 
         <p>
-          Madona lahir dari keinginan sederhana:
-          menghadirkan aroma roti segar yang
+          Madona Doughnuts lahir dari keinginan sederhana:
+          menghadirkan aroma donat dan roti segar yang
           membuat setiap pagi terasa lebih hangat.
         </p>
 
