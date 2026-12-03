@@ -59,7 +59,7 @@ const mapExternalUrl =
             <div>
               <strong>Jam Operasional</strong>
               <p>
-                Setiap Hari • 07.00–20.00 WIB
+                Setiap Hari • 09.00–21.00 WIB
               </p>
             </div>
           </div>

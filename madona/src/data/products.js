@@ -140,4 +140,13 @@ export const products = [
     tag: 'Fresh',
     image: '/images/products/TopingAlmond15.jpeg',
   },
+  {
+    id: 16,
+    name: 'Doughnuts Original',
+    category: 'Doughnuts',
+    description: 'Donat original dengan aroma pisang yang khas.',
+    price: 4000,
+    tag: 'Fresh',
+    image: '/images/products/DoughnutsOri16.jpeg',
+  },
 ]
