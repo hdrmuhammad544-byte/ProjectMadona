@@ -10,7 +10,7 @@ const features = [
   {
     icon: Sun,
     title: 'Fresh Setiap Hari',
-    description: 'Dipanggang setiap pagi untuk menjaga kesegaran dan aroma.',
+    description: 'Diproduksi setiap hari dengan bahan berkualitas tinggi dan proses produksi yang higienis.',
   },
   {
     icon: Wheat,

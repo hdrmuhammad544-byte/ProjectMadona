@@ -7,9 +7,9 @@ const emit = defineEmits(['add-to-cart'])
 
 const categories = [
   'Semua Produk',
-  'Roti',
-  'Pastri',
-  'Kukis',
+  'Doughnuts',
+  'Hampers',
+  'Cakes',
 ]
 
 const selectedCategory = ref('Semua Produk')

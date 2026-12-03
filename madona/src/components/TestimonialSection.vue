@@ -1,10 +1,10 @@
 <script setup>
 const testimonials = [
   {
-    name: 'Clara Wijaya',
+    name: 'Haidar Muhammad',
     role: 'Pelanggan akhir pekan',
-    initial: 'C',
-    message: 'Croissant-nya renyah di luar dan aroma menteganya enak banget. Jadi favorit untuk teman kopi pagi!',
+    initial: 'H',
+    message: 'Donuts nya rasanya enak sekali, lembut dan manis saat satu kali gigit!',
   },
   {
     name: 'Marco Pratama',

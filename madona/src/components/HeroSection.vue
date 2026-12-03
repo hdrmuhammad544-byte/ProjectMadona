@@ -60,7 +60,7 @@ import { ArrowRight, Star } from 'lucide-vue-next'
 
         <div class="hero-image-wrapper">
           <img
-            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85"
+            src="/images/products/TokoRotiMadona2.jpeg"
             alt="Roti artisan fresh dari oven Madona"
           />
         </div>

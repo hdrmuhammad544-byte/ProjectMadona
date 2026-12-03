@@ -116,6 +116,7 @@ function checkoutWhatsApp() {
 }
 </script>
 
+
 <template>
   <div class="app">
 
@@ -125,25 +126,34 @@ function checkoutWhatsApp() {
     />
 
     <main>
+      <!-- HERO SECTION -->
       <HeroSection />
 
+      <!-- PROMO SECTION -->
+      <PromoSection />
+
+      <!-- PRODUCT SECTION -->
       <ProductSection
         @add-to-cart="addToCart"
       />
 
+      <!-- ABOUT SECTION -->
       <AboutSection />
 
+      <!-- FEATURE SECTION -->
       <FeatureSection />
 
+      <!-- TESTIMONIAL SECTION -->
       <TestimonialSection />
 
-      <PromoSection />
-
+      <!-- CONTACT SECTION -->
       <ContactSection />
     </main>
 
+    <!-- FOOTER -->
     <FooterSection />
 
+    <!-- CART DRAWER -->
     <CartDrawer
       :open="cartOpen"
       :cart="cart"
