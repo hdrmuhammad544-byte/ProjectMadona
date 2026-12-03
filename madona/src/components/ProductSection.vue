@@ -138,20 +138,24 @@ const filteredProducts = computed(() => {
   color: white;
 }
 
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  align-items: stretch;
 }
 
 .product-card-wrap {
   display: flex;
+  min-width: 0;
 }
 
 .product-card-wrap > :deep(.product-card) {
   width: 100%;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 @media(max-width:768px) {

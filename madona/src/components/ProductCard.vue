@@ -1,3 +1,4 @@
+
 <script setup>
 import { Plus, Heart } from 'lucide-vue-next'
 
@@ -5,63 +6,20 @@ defineProps({
   product: {
     type: Object,
     required: true,
+    validator: (product) => {
+      return (
+        typeof product.id !== 'undefined' &&
+        typeof product.name === 'string' &&
+        typeof product.price === 'number' &&
+        typeof product.image === 'string'
+      )
+    },
   },
 })
 
 const emit = defineEmits(['add'])
-</script>
 
-<template>
-  <article class="product-card">
-
-    <div class="product-image">
-      <img
-        :src="product.image"
-        :alt="product.name"
-        loading="lazy"
-      />
-
-      <span class="product-tag">
-        {{ product.tag }}
-      </span>
-
-      <button
-        class="favorite-button"
-        aria-label="Tandai favorit"
-      >
-        <Heart :size="17" />
-      </button>
-    </div>
-
-    <div class="product-content">
-      <span class="product-category">
-        {{ product.category }}
-      </span>
-
-      <h3>{{ product.name }}</h3>
-
-      <p>{{ product.description }}</p>
-
-      <div class="product-footer">
-        <strong>
-          {{ formatPrice(product.price) }}
-        </strong>
-
-        <button
-          class="add-product-button"
-          @click="emit('add', product)"
-        >
-          <Plus :size="16" />
-          Tambah
-        </button>
-      </div>
-    </div>
-
-  </article>
-</template>
-
-<script>
-export function formatPrice(price) {
+function formatPrice(price) {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -70,13 +28,87 @@ export function formatPrice(price) {
 }
 </script>
 
+<template>
+  <article class="product-card">
+
+    <!-- PRODUCT IMAGE -->
+    <div class="product-image">
+      <img
+        :src="product.image"
+        :alt="product.name"
+        loading="lazy"
+      />
+
+      <span
+        v-if="product.tag"
+        class="product-tag"
+      >
+        {{ product.tag }}
+      </span>
+
+      <button
+        type="button"
+        class="favorite-button"
+        aria-label="Tandai favorit"
+      >
+        <Heart :size="17" />
+      </button>
+    </div>
+
+    <!-- PRODUCT CONTENT -->
+    <div class="product-content">
+
+      <span class="product-category">
+        {{ product.category }}
+      </span>
+
+      <h3>{{ product.name }}</h3>
+
+      <p class="product-description">
+        {{ product.description }}
+      </p>
+
+      <!-- PRODUCT FOOTER -->
+      <div class="product-footer">
+
+        <strong class="product-price">
+          {{ formatPrice(product.price) }}
+        </strong>
+
+        <button
+          type="button"
+          class="add-product-button"
+          @click="emit('add', product)"
+        >
+          <Plus :size="16" />
+          <span>Tambah</span>
+        </button>
+
+      </div>
+    </div>
+
+  </article>
+</template>
+
 <style scoped>
+/* =================================
+   PRODUCT CARD
+================================= */
+
 .product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+
   background: white;
   border: 1px solid var(--color-border);
   border-radius: 22px;
   overflow: hidden;
-  transition: transform .25s, box-shadow .25s;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
 }
 
 .product-card:hover {
@@ -84,103 +116,194 @@ export function formatPrice(price) {
   box-shadow: var(--shadow-soft);
 }
 
+/* =================================
+   PRODUCT IMAGE
+================================= */
+
 .product-image {
-  height: 250px;
   position: relative;
+  width: 100%;
+  height: 250px;
+  flex-shrink: 0;
   overflow: hidden;
+
   background: var(--color-cream-dark);
 }
 
 .product-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .4s;
+
+  transition: transform .4s ease;
 }
 
 .product-card:hover .product-image img {
   transform: scale(1.05);
 }
 
+/* PRODUCT TAG */
+
 .product-tag {
   position: absolute;
   top: 14px;
   left: 14px;
+
   padding: 7px 12px;
   background: var(--color-gold);
   border-radius: 30px;
+
   font-size: 10px;
   font-weight: 700;
 }
+
+/* FAVORITE BUTTON */
 
 .favorite-button {
   position: absolute;
   top: 12px;
   right: 12px;
+
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  padding: 0;
+
   display: grid;
   place-items: center;
+
   background: white;
   color: var(--color-primary);
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: transform .2s ease;
 }
 
+.favorite-button:hover {
+  transform: scale(1.1);
+}
+
+/* =================================
+   PRODUCT CONTENT
+================================= */
+
 .product-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+
   padding: 20px;
 }
 
+/* CATEGORY */
+
 .product-category {
   color: var(--color-primary);
+
   text-transform: uppercase;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
+/* PRODUCT NAME */
+
 .product-content h3 {
   font-family: var(--font-heading);
   font-size: 21px;
+  line-height: 1.3;
+
   margin: 8px 0;
+  overflow-wrap: anywhere;
 }
 
-.product-content p {
+/* PRODUCT DESCRIPTION */
+
+.product-description {
+  color: var(--color-muted);
+
   font-size: 12px;
   line-height: 1.7;
-  color: var(--color-muted);
-  min-height: 42px;
+
+  margin: 0;
+
+  /* Menyamakan ruang deskripsi */
+  min-height: 61px;
 }
+
+/* =================================
+   PRODUCT FOOTER
+================================= */
 
 .product-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: auto;
+  padding-top: 18px;
 }
 
-.product-footer strong {
+/* PRICE */
+
+.product-price {
+  display: block;
   font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
 }
+
+/* ADD BUTTON */
 
 .add-product-button {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 6px;
+
   background: var(--color-primary);
   color: white;
+
+  border: none;
   border-radius: 30px;
-  padding: 10px 14px;
+
+  font-family: inherit;
   font-size: 11px;
   font-weight: 700;
-  transition: .2s;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
 }
 
 .add-product-button:hover {
   background: var(--color-primary-dark);
 }
 
-@media(max-width:768px) {
+.add-product-button:active {
+  transform: scale(.97);
+}
+
+.add-product-button:focus-visible,
+.favorite-button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 768px) {
   .product-image {
     height: 175px;
   }
@@ -191,26 +314,66 @@ export function formatPrice(price) {
 
   .product-content h3 {
     font-size: 17px;
+    line-height: 1.3;
   }
 
-  .product-content p {
+  .product-description {
     font-size: 11px;
-    min-height: 54px;
+    line-height: 1.6;
+    min-height: 53px;
   }
 
   .product-footer {
-    flex-direction: column;
-    align-items: stretch;
+    gap: 10px;
+    padding-top: 16px;
   }
 
   .add-product-button {
-    justify-content: center;
+    min-height: 38px;
   }
 }
 
-@media(max-width:380px) {
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
   .product-image {
     height: 145px;
+  }
+
+  .product-content {
+    padding: 11px;
+  }
+
+  .product-content h3 {
+    font-size: 15px;
+  }
+
+  .product-description {
+    font-size: 10px;
+    min-height: 50px;
+  }
+
+  .product-price {
+    font-size: 12px;
+  }
+
+  .add-product-button {
+    min-height: 36px;
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-image img,
+  .favorite-button,
+  .add-product-button {
+    transition: none;
   }
 }
 </style>
